@@ -1,0 +1,15 @@
+name: Melhoria ou problema
+description: Sugira uma melhoria na skill ou conte um problema.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que você quer mudar ou o que deu errado
+    validations:
+      required: true
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo
+      description: Pedido feito ao agente e resposta esperada.

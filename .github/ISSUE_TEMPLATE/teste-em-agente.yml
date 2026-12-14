@@ -1,0 +1,38 @@
+name: Teste em um agente
+description: Conte como a skill funcionou num agente (Claude, ChatGPT, Gemini, modelo local).
+title: "Teste: "
+labels: ["teste-de-agente"]
+body:
+  - type: input
+    id: agente
+    attributes:
+      label: Agente e plano
+      description: "Ex.: ChatGPT grátis, Gemini 2.x no app, Llama no Ollama."
+    validations:
+      required: true
+  - type: dropdown
+    id: carregou
+    attributes:
+      label: Como carregou
+      options:
+        - Pelo link
+        - Colando o texto
+        - Não carregou
+    validations:
+      required: true
+  - type: input
+    id: persona
+    attributes:
+      label: Persona usada (de testes/roteiros.md)
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que funcionou e o que falhou
+      description: Use a lista "O que conferir" de testes/roteiros.md.
+    validations:
+      required: true
+  - type: textarea
+    id: trecho
+    attributes:
+      label: Trecho da conversa (opcional)
+      description: Não cole letras protegidas inteiras nem dados pessoais.

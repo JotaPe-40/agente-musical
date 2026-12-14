@@ -1,0 +1,36 @@
+name: Nova fonte de cifras ou letras
+description: Sugira uma fonte aberta (domínio público ou licença livre) para a skill usar.
+title: "Fonte: "
+labels: ["fonte-de-cifras"]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site ou acervo
+      description: Nome e endereço.
+    validations:
+      required: true
+  - type: input
+    id: termos
+    attributes:
+      label: Link dos termos de uso ou da licença
+    validations:
+      required: true
+  - type: textarea
+    id: permite
+    attributes:
+      label: O que os termos permitem
+      description: Pode mostrar a cifra inteira? A letra? Pede login? Permite acesso por agentes de IA?
+    validations:
+      required: true
+  - type: textarea
+    id: uso
+    attributes:
+      label: Como a skill usaria
+      description: "Ex.: link e créditos; acordes completos; letra completa (só domínio público)."
+  - type: checkboxes
+    id: confirma
+    attributes:
+      label: Confirmação
+      options:
+        - label: A fonte abre sem login e não exige chave de API para o uso proposto.

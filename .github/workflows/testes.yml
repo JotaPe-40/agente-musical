@@ -1,0 +1,24 @@
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferidor de transposição
+        run: python3 -m unittest discover -s testes -v
+      - name: Tamanho do SKILL.md
+        run: |
+          tamanho=$(wc -m < SKILL.md)
+          echo "SKILL.md tem $tamanho caracteres (meta: até 25000)"
+          test "$tamanho" -le 25000
