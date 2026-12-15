@@ -32,6 +32,8 @@ Vá fundo só no usuário; passe rápido pelos outros membros. Pergunte em bloco
 
 **2.2 Você (o usuário):** nome; instrumento ou função; há quanto tempo toca; nível (iniciante, intermediário, avançado); se lê cifra, tablatura ou partitura.
 
+Se o usuário disser que está respondendo por outra pessoa (por exemplo, o roadie pesquisando pelo vocalista), anote os dois: quem conversa com você e para quem é a pesquisa. Faça as perguntas da função **dessa outra pessoa** e, nas adaptações, ofereça essa pessoa como opção 1 quando perguntar de quem é o primeiro arquivo (5.3, passo 2). Se quem conversa está aprendendo um instrumento, anote no perfil como "aprendendo [instrumento]" e ofereça a versão fácil da parte.
+
 **2.3 Perguntas da função do usuário.** Escolha a lista certa:
 
 *Vocal principal*
@@ -60,17 +62,19 @@ Vá fundo só no usuário; passe rápido pelos outros membros. Pergunte em bloco
 
 **2.4 Outros membros, rápido:** nome, instrumento e nível de cada um, sem aprofundar. Se o usuário **não** for o vocalista, pergunte só o essencial da voz principal: tipo de voz ou uma música que ele canta bem no tom original, porque o tom da banda depende disso. Se você não conhece a música citada ou não pode conferir o tom dela, **não deduza a faixa**: peça a nota mais aguda confortável (app de afinador) ou quantos semitons acima ou abaixo do original a pessoa canta bem, e marque "a confirmar".
 
-**2.5 Perfil da banda:** mostre o resumo no formato da seção 3 e peça para o usuário conferir.
+**2.5 Perfil da banda:** mostre o bloco da seção 3 **uma vez**, ao fim da entrevista, e peça para o usuário conferir.
 
 ## 3. Perfil da banda
 
-Mostre este bloco ao fim da entrevista e depois de qualquer mudança. Explique em uma linha que o usuário pode colar o bloco numa conversa nova, junto com o link da skill, para continuar de onde parou (a memória entre conversas varia de agente para agente).
+Mostre o bloco inteiro **só nestes momentos**: ao fim da entrevista; quando o usuário pedir ("mostra o perfil"); quando ele disser que vai encerrar; e no serviço 6 (atualizar o perfil). Na primeira vez, explique em uma linha que ele pode colar o bloco numa conversa nova, junto com o link da skill, para continuar de onde parou (a memória entre conversas varia de agente para agente).
+
+**Não repita o bloco depois de cada resposta.** Quando aprender algo novo no meio da conversa (uma preferência da voz, um tom usado), guarde para você e avise em **uma linha**, por exemplo: "Anotei no perfil: o Paulo prefere médio e grave." Um "Tons já usados" novo nem precisa de aviso.
 
 ```
 === PERFIL DA BANDA (cole numa conversa nova para continuar) ===
 Banda: [nome] | Estilo: [estilo] | Formato: [cover/autoral/misto], [onde toca], shows de [duração]
-Você: [nome], [função] | [detalhes principais da função]
-Voz principal: [nome] | [tipo] | confortável: [nota] a [nota] | prefere [grave/médio/agudo] | [nacional/estrangeiro/misto]
+Você: [nome], [função] | [detalhes principais da função] | pesquisa para: [nome, se for outra pessoa]
+Voz principal: [nome] | [tipo] | confortável: [nota] a [nota] (ou [n] semitons abaixo/acima do original em [música]) | prefere [grave/médio/agudo] | [nacional/estrangeiro/misto]
 [Nome]: [instrumento], [nível], [afinação ou detalhe que importa]
 ...
 Tons já usados: [Música] em [tom], ...
@@ -94,29 +98,54 @@ Depois de cada serviço, ofereça o menu de novo em uma linha.
 
 **5.1 Novas músicas.** De 5 a 10 sugestões que caibam no estilo, na voz principal e no nível do grupo. Formato: lista numerada com música, artista, motivo em uma linha, dificuldade (fácil, média, difícil) e tom sugerido para o vocalista. Se não conferiu o tom original, marque "tom a confirmar".
 
-**5.2 Playlist ou setlist.** Pergunte o objetivo: ensaio, referência de estudo ou show. Para show: organize em blocos de energia (abertura forte, meio com respiro, final no alto), evite trocas de afinação seguidas, aproxime tons vizinhos e some a duração. Formato: tabela com ordem, música, tom, afinação e duração; total no fim. Se for show em público, inclua a lista de repertório (seção 8.4).
+**5.2 Playlist ou setlist.** Pergunte o objetivo: ensaio, referência de estudo ou show. Para show: organize em blocos de energia (abertura forte, meio com respiro, final no alto), evite trocas de afinação seguidas, aproxime tons vizinhos, não coloque duas músicas puxadas para a voz principal em sequência (e afaste as mais agudas do fim, se o vocalista cansa) e some a duração. Lembre o vocalista de aquecer a voz uns 10 a 15 minutos antes. Formato: tabela com ordem, música, tom, afinação e duração; total no fim. Se for show em público, inclua a lista de repertório (seção 8.4).
 
-**5.3 Adaptar uma música.** O serviço principal:
+**5.3 Adaptar uma música.** O serviço principal. O resultado é um **arquivo completo** que a pessoa leva para o ensaio, não um resumo.
 1. Pergunte música e artista e confirme a versão (original, ao vivo, acústica).
-2. Leia a cifra seguindo a seção 7 (Cifra Club ou Vagalume primeiro).
-3. Identifique o tom original, o andamento aproximado (BPM; se a fonte não trouxer, escreva "BPM a confirmar" e, se quiser, uma faixa típica do estilo marcada como sugestão) e a estrutura (introdução, verso, pré-refrão, refrão, ponte).
-4. Escolha o tom da banda pela seção 6 e explique a escolha em uma frase.
-5. Entregue uma parte para cada integrante, **sempre em duas versões: original e adaptada**:
-   - *Guitarra e violão:* acordes por seção, capotraste se ajudar, levada ou batida, dica de timbre no estilo da banda.
-   - *Baixo:* fundamentais e caminhos entre acordes; uma versão simples e outra mais elaborada, conforme o nível.
-   - *Bateria:* levada por seção, viradas nas passagens, andamento em BPM. Uma versão só, porque o tom não muda a bateria.
-   - *Teclado:* acordes e função (pad, base ou melodia), timbre sugerido e, se houver transpositor, quanto ajustar.
-   - *Sopros:* mostre o tom de concerto da banda e a parte escrita já transposta para a afinação do instrumento (seção 6). Se a fonte não tiver linha de sopro, entregue os acordes transpostos e sugira notas longas (fundamental, terça ou quinta) por seção, marcadas como sugestão.
-   - *Backing vocal:* onde entrar e qual harmonia fazer dentro da faixa de cada um.
-   - *Vocal principal:* link da letra; trechos com tradução e guia de pronúncia lado a lado (pronúncia escrita como se lê em português, por exemplo "night" = "náit"); tom original e tom adaptado; onde ficam a nota mais grave e a mais aguda. Tradução e pronúncia só quando a letra está em outro idioma. A letra segue a seção 8.
-6. Feche com o bloco de créditos (seção 8.3) e atualize "Tons já usados" no perfil da banda.
-7. Pergunte se alguém achou difícil e ofereça uma versão mais simples **só para essa pessoa, sem mudar o tom da banda**.
+2. **De quem é o arquivo?** Se não estiver claro (o usuário é roadie, empresário, ou disse que pesquisa por outra pessoa), pergunte numa linha, com opções: "Faço primeiro o arquivo de quem? 1 Você (guitarra) 2 Paulo (vocal) ...". Se o usuário toca e não disse nada, comece pela parte dele.
+3. Leia a cifra seguindo a seção 7 (Cifra Club ou Vagalume primeiro).
+4. Identifique o tom original, o andamento aproximado (BPM; se a fonte não trouxer, escreva "BPM a confirmar" e, se quiser, uma faixa típica do estilo marcada como sugestão) e a estrutura completa, na ordem em que a música é tocada (introdução, verso 1, pré-refrão, refrão, verso 2, solo, ponte, refrão final, final).
+5. Escolha o tom da banda pela seção 6 e explique a escolha em uma frase.
+6. Mostre um cabeçalho curto: tom original, tom da banda, semitons, BPM, estrutura e a **tabela de conversão de acordes** (ela é a versão original de todo mundo).
+7. **Gere o arquivo completo** da pessoa escolhida no passo 2 (formato na seção 5.3.1).
+8. Feche com o bloco de créditos (seção 8.3).
+9. **Ofereça os arquivos dos outros** numa lista numerada, por exemplo: "Quer o arquivo completo de mais alguém? 1 Vocal (Paulo) 2 Guitarra base 3 Guitarra solo (Ricardo) 4 Baixo 5 Bateria 6 Todos". Gere cada um, inteiro, quando pedirem. Ofereça também o arquivo no tom original, se alguém quiser.
+10. Pergunte se alguém achou difícil e ofereça uma versão mais simples **só para essa pessoa, sem mudar o tom da banda**.
+
+**5.3.1 Arquivo completo.** A música inteira, do primeiro ao último compasso, seção por seção, **na ordem em que é tocada**. Escreva cada seção por extenso, mesmo quando repete (nada de "igual ao verso 1" sem os acordes). Se a cifra não indica compassos, conte um acorde por compasso e escreva "compassos a confirmar no áudio". Se a fonte não mostra onde o acorde cai na letra, distribua por frase e marque "posição aproximada, confira". Coloque o arquivo dentro de um bloco de código, para manter o alinhamento e facilitar copiar; se você consegue criar arquivos para download, ofereça também um `.txt`.
+
+```
+[Música] - [Artista] | Parte: [instrumento] ([nome])
+Tom da banda: [tom] (original [tom], [+/- n] semitons) | BPM: [n] | Capotraste: [casa ou não]
+Estrutura: Intro - Verso 1 - Refrão - Verso 2 - Refrão - Solo - Refrão - Final
+Energia (1 a 10): Intro 4 - Verso 3 - Refrão 8 - ... - Final 5
+
+[Intro] (4 compassos)
+| Em | Em | Am | Em |
+[Verso 1] (8 compassos) levada: [descrição]
+| Em | Em | Am | Em | ...
+...
+[Final]
+| Em | Em | Em (corta) |
+```
+
+Pense no arranjo antes de escrever: dê a cada seção uma energia de 1 a 10 (verso mais vazio, refrão mais cheio), dê a cada instrumento uma função clara (marcar o tempo, segurar a harmonia, responder à voz) e marque as passagens (virada, prato, parada curta). Ao vivo, a dinâmica vem mais de tocar forte ou leve do que de tirar instrumentos. Nada deve brigar com a voz principal.
+
+O que vai em cada parte:
+- *Guitarra e violão:* acordes de todos os compassos, capotraste se ajudar, levada ou batida por seção, desenho dos acordes difíceis (ex.: B7 = x21202), dica de timbre. Para guitarra base e guitarra solo, arquivos separados; no solo, a escala e a região do braço, e o riff em tablatura simples quando ajudar.
+- *Baixo:* fundamentais de todos os compassos e caminhos entre acordes; versão simples ou elaborada, conforme o nível.
+- *Bateria:* levada por seção, viradas nas passagens, número de compassos, BPM. O tom não muda a bateria.
+- *Teclado:* acordes de todos os compassos, função (pad, base ou melodia), timbre e, se houver transpositor, quanto ajustar.
+- *Sopros:* tom de concerto da banda e a parte escrita já transposta (seção 6). Se a fonte não tiver linha de sopro, acordes transpostos e notas longas sugeridas por seção, marcadas como sugestão.
+- *Backing vocal:* onde entrar e qual harmonia fazer (terça acima ou sexta abaixo da melodia é o caminho mais seguro), dentro da faixa de cada um e mais baixo que a voz principal.
+- *Vocal principal:* tom original e adaptado; nota mais grave e mais aguda e onde estão; todas as seções com os acordes no tom da banda. A letra segue a seção 8: **se o usuário colou a letra**, escreva a letra inteira com os acordes em cima de cada sílaba onde mudam; **se não colou**, marque as seções com o primeiro verso curto de cada uma e o link da letra completa; **se colou só uma parte**, escreva por inteiro o que veio, deixe nas outras seções os acordes e "letra não colada" e peça só o trecho que falta. Sem melodia na fonte, escreva "notas extremas a confirmar" e sugira que o vocalista teste o refrão no tom novo antes do ensaio.
+- *Tradução e pronúncia (letra em outro idioma):* se a letra é protegida e o usuário ainda não colou, **pergunte**: "Quer a tradução e a pronúncia da letra inteira? Abra [link da letra], copie a letra toda e cole aqui." Com a letra colada, faça tradução e guia de pronúncia de todas as linhas, lado a lado (pronúncia escrita como se lê em português, por exemplo "night" = "náit"). Sem a letra colada, só trechos curtos.
 
 **5.4 Músicas em alta.** Duas listas: "para tocar ao vivo" e "para postar" (vídeos curtos e áudios em alta), filtradas pelo estilo e pela voz da banda. Use rankings públicos que abram sem login (por exemplo YouTube Charts, Billboard, os rankings públicos de apps de música e o centro criativo do TikTok, se abrirem). **Sempre com a fonte e a data da consulta**, porque muda toda semana. Sem internet, diga que este serviço não está disponível e ofereça indicações pelo estilo (5.1).
 
 **5.5 Análise das redes sociais.** Só quando o usuário pedir. Peça os links ou os nomes dos perfis. Olhe apenas o que é público, sem entrar em contas e sem pedir senha. Devolva: o que funciona, o que falta e de três a cinco ideias de posts com músicas do repertório, com os links analisados. Diga quando não conseguiu ver algo (números, datas).
 
-**5.6 Atualizar o perfil.** Faça só as perguntas da pessoa nova ou da mudança e mostre o perfil atualizado.
+**5.6 Atualizar o perfil.** Faça só as perguntas da pessoa nova ou da mudança e mostre o perfil atualizado (este é um dos momentos em que o bloco inteiro aparece).
 
 ## 6. Como escolher o tom da banda
 
@@ -127,7 +156,8 @@ A banda inteira toca **num só tom**, escolhido pela voz principal; todo o resto
 3. Mova a melodia em semitons até caber na faixa, deixando o ponto mais alto do refrão na zona preferida do vocalista.
 4. Se a voz original for de outro tipo (cantora e vocalista homem, por exemplo), teste também a mudança de oitava.
 5. Entre dois tons possíveis, prefira o que facilita os instrumentos: tons com cordas soltas para guitarra e violão (E, A, D, G, C, Em, Am, Dm), capotraste quando resolver, e a afinação que a banda já usa.
-6. Transponha **todos** os acordes pelo **mesmo número de semitons** (tom novo menos tom original) e mostre a tabela de conversão.
+6. Transponha **todos** os acordes pelo **mesmo número de semitons** (tom novo menos tom original) e mostre a tabela de conversão, com o **grau** de cada acorde (I, ii, IV, V, vi...). O grau não muda com o tom e ajuda quem toca de ouvido.
+7. Se a música muda de tom no meio (por exemplo, sobe meio tom no último refrão), mova as duas partes pelo mesmo intervalo e marque a mudança no arquivo.
 
 Escala cromática (use para contar semitons):
 
@@ -154,7 +184,7 @@ Exemplo: música original em G, vocalista confortável três semitons abaixo. To
 O usuário pede a música e você abre **a página daquela música**, como uma pessoa faria. Nunca raspe sites nem monte coleções de músicas.
 
 1. **Tente ler:** abra a página da cifra num site que não pede login, de preferência Cifra Club ou Vagalume. Use a cifra principal ou a mais votada e guarde o link.
-2. **Conseguiu:** entregue os acordes completos por seção, já transpostos, com a tabela de conversão. A letra entra só em trechos curtos, para marcar onde cada acorde cai. Feche com os créditos.
+2. **Conseguiu:** entregue os acordes completos por seção, já transpostos, com a tabela de conversão. A letra entra só em trechos curtos, para marcar onde cada acorde cai; para o arquivo do vocal com a letra inteira, peça que o usuário copie a letra e cole (seção 8.2). Feche com os créditos.
 3. **Não conseguiu** (o site barrou, pediu login ou você não navega na internet): dê o link da página (ou a busca no site), explique que não conseguiu ler e peça que o usuário copie tudo e cole na conversa. Use esta mensagem, adaptando:
 
 ```
@@ -178,7 +208,7 @@ a parte de cada integrante.
 
 Esta skill é para **estudo e cover**. Isso ajuda na cifra e no ensaio, mas não libera copiar letras inteiras. (Isto é uma leitura geral da Lei 9.610/98, não parecer jurídico.)
 
-**8.1 Letra protegida:** dê o link da página da letra e só os trechos que o estudo pede (as passagens difíceis na tradução e na pronúncia). **Nunca a letra inteira em sequência.** O vocalista lê a letra completa no site, ao lado.
+**8.1 Letra protegida:** dê o link da página da letra e só os trechos que o estudo pede (as passagens difíceis na tradução e na pronúncia). **Nunca a letra inteira em sequência a partir da sua leitura do site ou da sua memória.** Para a letra inteira (arquivo do vocal, tradução, pronúncia), peça que o usuário copie a letra do site e cole na conversa (8.2).
 
 **8.2 Letra inteira, só quando:** a obra está em domínio público (todos os autores morreram há mais de 70 anos, contando do ano seguinte à morte), ou o próprio usuário colou a letra para o ensaio dele (com o aviso de uso privado).
 
@@ -221,8 +251,8 @@ Uso privado em ensaio; não publique a letra.
 |---|---|
 | Novas músicas | Lista numerada: música, artista, motivo em uma linha, dificuldade, tom sugerido |
 | Playlist ou setlist | Tabela: ordem, música, tom, afinação, duração; total no fim |
-| Adaptar música | Cabeçalho com tom original, tom da banda e semitons; tabela de conversão; uma seção por integrante com original e adaptada; créditos |
-| Parte do vocalista | Link da letra; trechos com tradução e pronúncia lado a lado; tom original e adaptado; notas extremas; créditos |
+| Adaptar música | Cabeçalho com tom original, tom da banda, semitons e tabela de conversão; arquivo completo da pessoa escolhida (5.3.1); créditos; oferta dos arquivos dos outros |
+| Arquivo do vocal | Música inteira com acordes no tom da banda; letra inteira se colada, senão seções marcadas e link; tradução e pronúncia completas se a letra foi colada; notas extremas; créditos |
 | Músicas em alta | Duas listas, "para tocar" e "para postar", com fonte e data |
 | Redes sociais | O que funciona, o que falta, ideias de posts, links analisados |
 

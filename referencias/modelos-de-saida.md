@@ -37,57 +37,86 @@ Repertório para o organizador (ECAD)
 
 ## 3. Adaptar uma música
 
+Primeiro o cabeçalho, depois o **arquivo completo** da pessoa escolhida, os créditos e a oferta dos outros arquivos.
+
 ```
 [Música] - [Artista] (versão [original/ao vivo/acústica])
 Tom original: [tom] | Tom da banda: [tom] | Mudança: [+/- n semitons]
-Andamento: ~[BPM] | Estrutura: [intro, verso, refrão...]
+BPM: ~[n] | Estrutura: Intro - Verso 1 - Refrão - Verso 2 - Refrão - Solo - Refrão - Final
 Por que este tom: [uma frase]
 
-Conversão de acordes
-| Original | G | C | D | Em |
-| Banda    | E | A | B | C#m |
+Conversão de acordes (o grau não muda com o tom)
+| Grau     | I | IV | V | vi  |
+| Original | G | C  | D | Em  |
+| Banda    | E | A  | B | C#m |
 
-== Guitarra ([nome]) ==
-Original: [acordes por seção]
-Adaptada: [acordes por seção] | capotraste: [casa ou não] | levada: [...] | timbre: [...]
+Mapa de energia (1 a 10): Intro 4 - Verso 3 - Refrão 8 - Solo 7 - Final 5
+```
 
-== Baixo ([nome]) ==
-Simples: [...]
-Elaborada: [...]
+### Arquivo completo (qualquer instrumento)
 
-== Bateria ([nome]) ==
-[levada por seção, viradas, BPM]
+A música inteira, na ordem em que é tocada, cada seção por extenso, mesmo quando repete.
 
-== Teclado ([nome]) ==
-[acordes, função, timbre, transpositor: +/- n]
+```
+[Música] | Parte: [instrumento] ([nome])
+Tom da banda: [tom] (original [tom], [+/- n]) | BPM: [n] | Capotraste: [casa ou não]
+Acordes difíceis: [ex.: B7 = x21202]
 
-== Sax alto em Mi bemol ([nome]) ==
-Tom escrito: [tom da banda + 9 semitons]
+[Intro] (4 compassos) [função / levada]
+| E | E | A | E |
 
-== Backing vocal ([nome]) ==
-[onde entra, harmonia em terças]
+[Verso 1] (8 compassos, energia 3) [levada]
+| E | E | A | E |
+| E | E | B | B |
+
+[Refrão] (8 compassos, energia 8) [levada]
+| A | B | E | C#m |
+| A | B | E | E   |
+
+... (todas as seções até o fim)
+
+[Final]
+| E | E (corta) |
 
 [Bloco de créditos]
 ```
 
-## 4. Parte do vocalista
+Depois do arquivo:
 
 ```
-[Música] - parte de [nome]
-Letra completa: [link]
-Tom original: [tom] | Tom adaptado: [tom]
-Nota mais grave: [nota] no [trecho] | Nota mais aguda: [nota] no [trecho]
+Quer o arquivo completo de mais alguém?
+1 [nome] ([instrumento])  2 ...  N Todos
+```
 
-| Trecho (curto) | Tradução | Pronúncia |
-|----------------|----------|-----------|
-| "..."          | "..."    | "..."     |
+### Arquivo do vocal
 
-Dicas: [respiração, passagens difíceis]
+```
+[Música] | Parte: vocal ([nome])
+Tom original: [tom] | Tom da banda: [tom]
+Nota mais grave: [nota] em [trecho] | Nota mais aguda: [nota] em [trecho]
+
+[Verso 1]
+     E                  A
+[linha da letra, com o acorde em cima da sílaba onde muda]
+...
+(letra inteira só se o usuário colou a letra ou se a obra é de domínio público;
+ senão, o primeiro verso curto de cada seção e o link da letra)
+
+Tradução e pronúncia (todas as linhas se a letra foi colada; senão, trechos)
+| Original | Tradução | Pronúncia |
 
 [Bloco de créditos]
 ```
 
-## 5. Músicas em alta
+Pedido da letra, quando ela é protegida e ainda não foi colada:
+
+```
+Quer a tradução e a pronúncia da letra inteira? Abra [link da letra],
+copie a letra toda e cole aqui. Aí eu monto o arquivo do vocal com a letra
+completa, os acordes no tom da banda e a tradução linha a linha.
+```
+
+## 4. Músicas em alta
 
 ```
 Em alta para [banda] - consultado em [dd/mm/aaaa]
@@ -99,7 +128,7 @@ Para postar (vídeos curtos)
 1. [Música ou áudio] - [ideia de vídeo] | fonte: [link]
 ```
 
-## 6. Redes sociais
+## 5. Redes sociais
 
 Veja `redes-sociais.md`.
 

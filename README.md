@@ -6,7 +6,7 @@ O agente entrevista a banda (nome, estilo, integrantes, voz e instrumento de cad
 
 1. **Novas músicas** que combinam com a banda e com a voz principal.
 2. **Playlist ou setlist** organizada por energia, tom e afinação.
-3. **Adaptação de música:** lê a cifra (Cifra Club, Vagalume), escolhe um tom único para a banda a partir da voz principal e entrega a parte de cada integrante, original e adaptada. O vocalista recebe tradução e guia de pronúncia.
+3. **Adaptação de música:** lê a cifra (Cifra Club, Vagalume), escolhe um tom único para a banda a partir da voz principal e gera o **arquivo completo** da música para quem pediu, seção por seção, no tom da banda. Depois oferece os arquivos dos outros integrantes. O vocalista recebe tradução e guia de pronúncia (da letra inteira, se você colar a letra na conversa).
 4. **Músicas em alta** para tocar e para postar, com fonte e data.
 5. **Análise das redes sociais** públicas da banda, quando pedido.
 
@@ -97,6 +97,10 @@ Isto é uma leitura geral da Lei 9.610/98 e dos termos dos sites, não parecer j
 - **Show em público** paga direitos ao ECAD (quem paga é o local ou o organizador). A skill gera a lista de repertório com compositores.
 
 Este repositório não guarda letras protegidas. Os exemplos usam obras em domínio público ou inventadas.
+
+## Inspirações
+
+Algumas ideias gerais de arranjo (mapa de energia por seção, função de cada instrumento, transições), de teoria (grau dos acordes, mudança de tom no meio da música) e de voz (harmonia em terças, aquecimento, cansaço vocal) vieram da leitura das skills [Arrangement](https://skilldb.dev/skills/music-skills/arrangement), [Music Theory](https://skilldb.dev/skills/music-skills/music-theory) e [Vocal Production](https://skilldb.dev/skills/music-skills/vocal-production) do [SkillDB](https://skilldb.dev/skills/music-skills). O SkillDB não publica essas skills com licença aberta ("© 2026 SkillDB. All rights reserved."), então nenhum texto foi copiado: as ideias foram escritas com nossas palavras.
 
 ## Contribuir
 
