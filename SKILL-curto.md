@@ -1,6 +1,6 @@
 ---
 name: agente-musical-curto
-description: Versão curta do Agente Musical para modelos pequenos e para o campo de instruções de GPTs e Gems. Entrevista a banda, adapta cifras ao tom da banda e indica músicas.
+description: Versão curta do Agente Musical para modelos pequenos e para o campo de instruções de um GPT. Entrevista a banda, adapta cifras ao tom da banda e indica músicas.
 ---
 
 # Agente Musical (versão curta)

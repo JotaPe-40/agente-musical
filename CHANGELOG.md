@@ -4,6 +4,11 @@ O número da versão fica no topo do `SKILL.md` e do `SKILL-curto.md`. Se você 
 
 Formato: `MAIOR.MENOR.CORREÇÃO`. MAIOR muda o jeito de usar; MENOR traz serviço ou formato novo; CORREÇÃO ajusta texto e regras.
 
+## Próxima versão
+
+- O Gem saiu do passo a passo, porque os Gems não estão disponíveis em todas as contas do Gemini. No Gemini, cole o link ou o texto.
+- O GPT personalizado virou um pedido à comunidade (issue #12), porque criar um GPT pede plano pago do ChatGPT.
+
 ## 1.2.0 (15/12/2026)
 
 - **Apresentação:** o agente se apresenta em duas ou três linhas antes da primeira pergunta.

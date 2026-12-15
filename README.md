@@ -38,8 +38,8 @@ Em modelos pequenos (Ollama, LM Studio) ou quando o chat limita o tamanho, cole 
 | Agente | Como carregar | Passo a passo |
 |---|---|---|
 | **Claude** | Cole o link, ou instale o `agente-musical.zip` da [última Release](https://github.com/JotaPe-40/agente-musical/releases/latest) como skill | [integracoes/claude.md](integracoes/claude.md) |
-| **ChatGPT** | Cole o link ou o texto, ou crie um GPT personalizado com a skill | [integracoes/chatgpt.md](integracoes/chatgpt.md) |
-| **Gemini** | Cole o texto, ou crie um Gem com a skill | [integracoes/gemini.md](integracoes/gemini.md) |
+| **ChatGPT** | Cole o link ou o texto. Um GPT pronto está [em busca de alguém com plano pago](https://github.com/JotaPe-40/agente-musical/issues/12) | [integracoes/chatgpt.md](integracoes/chatgpt.md) |
+| **Gemini** | Cole o link ou o texto | [integracoes/gemini.md](integracoes/gemini.md) |
 | **Claude Code, Codex, Cursor, Copilot** | Copie a pasta para o diretório de skills da ferramenta (formato aberto Agent Skills) | Ex.: `~/.claude/skills/agente-musical/` |
 | **Modelos locais** | Cole o `SKILL-curto.md`; sem internet, cole também a cifra da música | |
 
@@ -70,7 +70,7 @@ No Gemini também dá para usar **Compartilhar e exportar > Exportar para o Docu
 
 - **Lendo o `SKILL.md` pelo link** (agentes que navegam) ou **colado na conversa** (qualquer agente). É o jeito principal.
 - **Como skill instalada:** o ZIP da Release segue o formato Agent Skills (pasta com `SKILL.md`, `referencias/` e `ferramentas/`).
-- **Como GPT ou Gem:** as instruções ficam salvas e a banda abre com um clique ([integracoes/](integracoes/)).
+- **Como GPT personalizado:** as instruções ficam salvas e a banda abre com um clique. Criar um GPT pede plano pago do ChatGPT, então pedimos ajuda da comunidade [nesta issue](https://github.com/JotaPe-40/agente-musical/issues/12).
 - **Rodando a ferramenta:** agentes que executam código (Claude com execução de código, interpretador do ChatGPT, Claude Code) podem usar `ferramentas/transpor.py` para transpor sem errar a conta.
 
 A IA não grava nada no GitHub sozinha. Para guardar uma cifra, use a página acima ou copie a resposta.
@@ -94,7 +94,7 @@ A página usa a mesma lógica (`docs/transpor.js`), e os testes conferem que as 
 ```
 agente-musical/
 ├── SKILL.md                      a skill, autossuficiente
-├── SKILL-curto.md                versão curta para modelos pequenos, GPTs e Gems
+├── SKILL-curto.md                versão curta para modelos pequenos e GPTs
 ├── CHANGELOG.md                  o que mudou em cada versão
 ├── referencias/
 │   ├── perguntas-por-funcao.md   entrevista completa por instrumento
