@@ -8,6 +8,7 @@ Formato: `MAIOR.MENOR.CORREÇÃO`. MAIOR muda o jeito de usar; MENOR traz servi�
 
 - O Gem saiu do passo a passo, porque os Gems não estão disponíveis em todas as contas do Gemini. No Gemini, cole o link ou o texto.
 - O GPT personalizado virou um pedido à comunidade (issue #12), porque criar um GPT pede plano pago do ChatGPT.
+- Página: os créditos que ficam fora dos blocos de cifra agora vão junto para a folha, e a folha anota quando o tom foi mudado na página.
 
 ## 1.2.0 (15/12/2026)
 
