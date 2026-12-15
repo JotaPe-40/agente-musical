@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da versão (ex.: v1.2.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar os arquivos
+        run: |
+          set -e
+          mkdir -p dist/agente-musical
+          cp SKILL.md LICENSE dist/agente-musical/
+          cp -r referencias ferramentas dist/agente-musical/
+          (cd dist && zip -r agente-musical.zip agente-musical)
+          cp SKILL.md SKILL-curto.md dist/
+      - name: Criar a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          notas=$(awk -v v="${TAG#v}" '$0 ~ "^## "v" " {achou=1; next} achou && /^## / {exit} achou {print}' CHANGELOG.md)
+          [ -n "$notas" ] || notas="Veja o CHANGELOG.md."
+          gh release create "$TAG" dist/agente-musical.zip dist/SKILL.md dist/SKILL-curto.md \
+            --title "Agente Musical $TAG" --notes "$notas"

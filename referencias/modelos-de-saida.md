@@ -53,67 +53,141 @@ Conversão de acordes (o grau não muda com o tom)
 Mapa de energia (1 a 10): Intro 4 - Verso 3 - Refrão 8 - Solo 7 - Final 5
 ```
 
-### Arquivo completo (qualquer instrumento)
+### Versões da cifra
 
-A música inteira, na ordem em que é tocada, cada seção por extenso, mesmo quando repete.
+Antes de gerar, pergunte:
 
 ```
-[Música] | Parte: [instrumento] ([nome])
-Tom da banda: [tom] (original [tom], [+/- n]) | BPM: [n] | Capotraste: [casa ou não]
-Acordes difíceis: [ex.: B7 = x21202]
+Qual versão você quer?
+1 Adaptada ao tom da banda   2 Original   3 Simplificada
+4 Tom sugerido para [nome da voz]   5 Outra (diga qual)
+```
 
-[Intro] (4 compassos) [função / levada]
-| E | E | A | E |
+- **Adaptada:** tom da banda, acordes completos.
+- **Original:** tom e acordes da gravação.
+- **Simplificada:** só acordes básicos (C7M/E vira C, A7(9) vira A7, Bm7(b5) vira Bm), desenhos abertos e capotraste quando ajudar. Diga que é simplificada no cabeçalho.
+- **Tom sugerido:** o tom que mais favorece a voz, mesmo que não seja o da banda.
 
-[Verso 1] (8 compassos, energia 3) [levada]
-| E | E | A | E |
-| E | E | B | B |
+### Formato (como no Cifra Club)
 
-[Refrão] (8 compassos, energia 8) [levada]
-| A | B | E | C#m |
-| A | B | E | E   |
+Sempre num bloco de código, com fonte de largura fixa, e sempre a música inteira, na ordem em que é tocada, cada seção por extenso.
 
-... (todas as seções até o fim)
+1. **Acorde sobre a sílaba.** O acorde fica na linha de cima, começando exatamente na coluna da sílaba em que ele muda. Se a fonte não mostra a posição, distribua por frase e marque "posição aproximada, confira".
+2. **Grade de cordas** para riff, solo, dedilhado e baixo. Uma linha por corda, da mais aguda (em cima) para a mais grave, todas do mesmo tamanho. O acorde vai em cima da grade. Ao mudar o tom, some os semitons em cada casa; se alguma ficar abaixo de zero, suba o trecho inteiro 12 casas.
+3. **Grade de bateria** com a contagem em cima e uma coluna por colcheia.
+
+### Guitarra e violão
+
+```
+[Música] - [Artista] | Parte: guitarra base ([nome]) | Versão: adaptada
+Tom da banda: [tom] (original [tom], [+/- n] semitons) | BPM: [n] | Capotraste: [casa ou não]
+Acordes difíceis: B7 = x21202
+
+[Intro]
+   E                A
+E|-0-----0-----0----0-----|
+B|---0-----0------2---2---|
+G|-----1-----1------2---2-|
+D|------------------------|
+A|------------------------|
+E|------------------------|
+
+[Verso 1] (batida: baixo, cima, baixo, cima)
+E              A        E
+[linha da letra com o acorde sobre a sílaba]
+...
+
+[Refrão]
+...
 
 [Final]
-| E | E (corta) |
+E
+```
+
+### Baixo
+
+Grade de 4 cordas (`G|D|A|E`); para 5 cordas, acrescente `B|` embaixo.
+
+```
+[Música] | Parte: baixo ([nome]) | Tom da banda: [tom]
+
+[Verso 1]
+   E              A          E
+G|--------------|----------|---------|
+D|--------------|----------|---------|
+A|--------------|-0---2-4--|---------|
+E|-0---0---0-2--|----------|-0---0---|
+```
+
+### Bateria
+
+Uma coluna por colcheia (em 3/4: `1+2+3+`). `x` prato ou chimbal, `o` toque, `O` acento, `-` nada. Peças: CR prato de ataque, HH chimbal, RD condução, SN caixa, T1 e T2 tons, FT surdo, BD bumbo.
+
+```
+[Música] | Parte: bateria ([nome]) | BPM: [n] | Compasso: 4/4
+
+[Verso] (levada, 8 compassos)
+   |1+2+3+4+|
+HH |x-x-x-x-|
+SN |--o---o-|
+BD |o---o---|
+
+[Virada para o refrão] (1 compasso)
+   |1+2+3+4+|
+SN |o-o-----|
+T1 |----o-o-|
+FT |-------O|
+BD |o-------|
+
+[Refrão] (8 compassos)
+   |1+2+3+4+|
+CR |x-------|
+RD |x-x-x-x-|
+SN |--O---O-|
+BD |o-o-o---|
+```
+
+### Voz: três letras
+
+As três letras têm as mesmas seções e o mesmo número de linhas, para o vocalista achar a mesma linha nas três.
+
+```
+[Música] | Parte: vocal ([nome]) | Versão: adaptada
+Tom original: [tom] | Tom da banda: [tom]
+Nota mais grave: [nota] em [trecho] | Nota mais aguda: [nota] em [trecho]
+
+=== 1. LETRA ORIGINAL ===
+[Verso 1]
+E              A        E
+[linha original com o acorde sobre a sílaba]
+
+=== 2. TRADUÇÃO LITERAL ===
+[Verso 1]
+[a mesma linha traduzida palavra por palavra, sem rima]
+
+=== 3. VOCALIZAÇÃO ===
+[Verso 1]
+E              A        E
+[a mesma linha escrita como se lê em português: "night" = "náit"]
 
 [Bloco de créditos]
 ```
 
-Depois do arquivo:
+Letra inteira só se o usuário colou a letra ou se a obra é de domínio público. Senão, cada seção leva o primeiro verso curto e o link, e o agente pede:
+
+```
+Quer as três letras completas (original, tradução literal e vocalização)?
+Abra [link da letra], copie a letra toda e cole aqui. Aí eu monto o
+arquivo da voz inteiro, com os acordes no tom da banda.
+```
+
+Se a letra veio pela metade, escreva o que veio, marque "letra não colada" nas outras seções e peça só o trecho que falta. Música em português: só a letra original.
+
+### Depois do arquivo
 
 ```
 Quer o arquivo completo de mais alguém?
 1 [nome] ([instrumento])  2 ...  N Todos
-```
-
-### Arquivo do vocal
-
-```
-[Música] | Parte: vocal ([nome])
-Tom original: [tom] | Tom da banda: [tom]
-Nota mais grave: [nota] em [trecho] | Nota mais aguda: [nota] em [trecho]
-
-[Verso 1]
-     E                  A
-[linha da letra, com o acorde em cima da sílaba onde muda]
-...
-(letra inteira só se o usuário colou a letra ou se a obra é de domínio público;
- senão, o primeiro verso curto de cada seção e o link da letra)
-
-Tradução e pronúncia (todas as linhas se a letra foi colada; senão, trechos)
-| Original | Tradução | Pronúncia |
-
-[Bloco de créditos]
-```
-
-Pedido da letra, quando ela é protegida e ainda não foi colada:
-
-```
-Quer a tradução e a pronúncia da letra inteira? Abra [link da letra],
-copie a letra toda e cole aqui. Aí eu monto o arquivo do vocal com a letra
-completa, os acordes no tom da banda e a tradução linha a linha.
 ```
 
 ## 4. Músicas em alta

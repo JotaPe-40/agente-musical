@@ -15,10 +15,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Conferidor de transposição
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ferramenta, conferidor e página (Python e JavaScript iguais)
         run: python3 -m unittest discover -s testes -v
-      - name: Tamanho do SKILL.md
+      - name: Tamanho das skills
         run: |
-          tamanho=$(wc -m < SKILL.md)
-          echo "SKILL.md tem $tamanho caracteres (meta: até 25000)"
-          test "$tamanho" -le 25000
+          completo=$(wc -m < SKILL.md)
+          curto=$(wc -m < SKILL-curto.md)
+          echo "SKILL.md: $completo caracteres (meta: até 25000)"
+          echo "SKILL-curto.md: $curto caracteres (meta: até 7500, cabe nas instruções de um GPT)"
+          test "$completo" -le 25000
+          test "$curto" -le 7500
+      - name: Versão igual nas duas skills
+        run: |
+          a=$(grep -o 'Versão [0-9][0-9.]*' SKILL.md | head -1)
+          b=$(grep -o 'Versão [0-9][0-9.]*' SKILL-curto.md | head -1)
+          echo "$a / $b"
+          test "$a" = "$b"

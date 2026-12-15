@@ -6,13 +6,15 @@ O agente entrevista a banda (nome, estilo, integrantes, voz e instrumento de cad
 
 1. **Novas músicas** que combinam com a banda e com a voz principal.
 2. **Playlist ou setlist** organizada por energia, tom e afinação.
-3. **Adaptação de música:** lê a cifra (Cifra Club, Vagalume), escolhe um tom único para a banda a partir da voz principal e gera o **arquivo completo** da música para quem pediu, seção por seção, no tom da banda. Depois oferece os arquivos dos outros integrantes. O vocalista recebe tradução e guia de pronúncia (da letra inteira, se você colar a letra na conversa).
+3. **Adaptação de música:** lê a cifra (Cifra Club, Vagalume), escolhe um tom único para a banda a partir da voz principal e gera o **arquivo completo** da música para quem pediu, seção por seção, no tom da banda. Sai como no Cifra Club (acordes sobre a letra, tablatura e bateria em grade) e depois o agente oferece os arquivos dos outros integrantes. A voz recebe três letras: original, tradução literal e vocalização (da letra inteira, se você colar a letra na conversa).
 4. **Músicas em alta** para tocar e para postar, com fonte e data.
 5. **Análise das redes sociais** públicas da banda, quando pedido.
 
 Feito para **estudo e cover**. Todo documento final traz créditos da fonte e dos compositores, e letras protegidas aparecem só em trechos curtos (veja [Direitos autorais](#direitos-autorais)).
 
 ## Como usar
+
+Versão atual: **1.2.0** ([o que mudou](CHANGELOG.md)).
 
 ### Jeito rápido (agentes que abrem links)
 
@@ -22,56 +24,97 @@ Numa conversa nova, cole:
 Leia e siga as instruções deste arquivo: https://raw.githubusercontent.com/JotaPe-40/agente-musical/main/SKILL.md
 ```
 
-### Plano B: colar o texto (funciona em qualquer agente)
+### Colar o texto (funciona em qualquer agente)
 
 1. Abra o [SKILL.md](SKILL.md) aqui no GitHub.
 2. Clique em **Raw** (ou no ícone de copiar arquivo, no canto superior direito).
 3. Selecione tudo (Ctrl+A) e copie (Ctrl+C). No celular: "Selecionar tudo" e "Copiar".
 4. Cole na conversa e envie.
 
+Em modelos pequenos (Ollama, LM Studio) ou quando o chat limita o tamanho, cole o [SKILL-curto.md](SKILL-curto.md), uma versão de cerca de 5 mil caracteres com o essencial.
+
 ### Por agente
 
-| Agente | Como carregar | Observação |
+| Agente | Como carregar | Passo a passo |
 |---|---|---|
-| **Claude** (claude.ai) | Cole o link acima. Ou baixe a pasta como ZIP e envie em Configurações > Skills (com execução de código ligada) | O upload de skills vale para todos os planos |
-| **Claude Code, Codex, Cursor, Copilot** | Copie a pasta para o diretório de skills da ferramenta (formato aberto Agent Skills, `SKILL.md`) | Ex.: `~/.claude/skills/agente-musical/` no Claude Code |
-| **ChatGPT** | Cole o link e peça para ele abrir. Se recusar, use o plano B | No plano grátis a navegação varia |
-| **Gemini** | Use o plano B, ou crie um Gem com o texto do `SKILL.md` | O app pode não abrir links do GitHub colados no texto |
-| **Modelos locais** (Ollama, LM Studio) | Plano B: cole o texto | Sem internet, cole também a cifra da música |
+| **Claude** | Cole o link, ou instale o `agente-musical.zip` da [última Release](https://github.com/JotaPe-40/agente-musical/releases/latest) como skill | [integracoes/claude.md](integracoes/claude.md) |
+| **ChatGPT** | Cole o link ou o texto, ou crie um GPT personalizado com a skill | [integracoes/chatgpt.md](integracoes/chatgpt.md) |
+| **Gemini** | Cole o texto, ou crie um Gem com a skill | [integracoes/gemini.md](integracoes/gemini.md) |
+| **Claude Code, Codex, Cursor, Copilot** | Copie a pasta para o diretório de skills da ferramenta (formato aberto Agent Skills) | Ex.: `~/.claude/skills/agente-musical/` |
+| **Modelos locais** | Cole o `SKILL-curto.md`; sem internet, cole também a cifra da música | |
 
 Ainda não testamos todos os agentes. Se você testar, conte numa issue (modelo "Teste em um agente").
 
 ### Continuar numa conversa nova
 
-Ao fim da entrevista o agente mostra um bloco **PERFIL DA BANDA**. Guarde-o. Numa conversa nova, cole o link da skill e depois o bloco: o agente pula a entrevista.
+Ao fim da entrevista o agente mostra um bloco **PERFIL DA BANDA**. Guarde-o. Numa conversa nova, carregue a skill e cole o bloco: o agente pula a entrevista.
+
+## Como a cifra sai
+
+Como no Cifra Club, sempre a música inteira, seção por seção:
+
+- **Acorde em cima da sílaba** em que ele muda, com a letra embaixo.
+- **Tablatura em grade de cordas** para riffs, solos e dedilhados (guitarra e violão `E|B|G|D|A|E`, baixo `G|D|A|E`).
+- **Bateria em grade** (HH chimbal, SN caixa, BD bumbo e outras peças), com a contagem em cima.
+- **Voz com três letras:** a original com os acordes, a tradução literal e a vocalização (como se lê em português).
+
+Você escolhe a versão: adaptada ao tom da banda, original, simplificada, tom sugerido para a voz ou outra. Veja o [exemplo completo](exemplos/conversa-exemplo.md) com Amazing Grace (domínio público).
+
+## Imprimir ou salvar em PDF
+
+Quando o agente não consegue criar arquivos (o Gemini, por exemplo), copie a resposta e cole na **[página do Agente Musical](https://jotape-40.github.io/agente-musical/)**. Ela arruma a cifra com os acordes destacados, muda o tom (acordes e tablaturas), e imprime ou salva em PDF. Nada é enviado: tudo acontece no seu navegador.
+
+No Gemini também dá para usar **Compartilhar e exportar > Exportar para o Documentos Google** na resposta.
+
+## Como a IA usa o repositório
+
+- **Lendo o `SKILL.md` pelo link** (agentes que navegam) ou **colado na conversa** (qualquer agente). É o jeito principal.
+- **Como skill instalada:** o ZIP da Release segue o formato Agent Skills (pasta com `SKILL.md`, `referencias/` e `ferramentas/`).
+- **Como GPT ou Gem:** as instruções ficam salvas e a banda abre com um clique ([integracoes/](integracoes/)).
+- **Rodando a ferramenta:** agentes que executam código (Claude com execução de código, interpretador do ChatGPT, Claude Code) podem usar `ferramentas/transpor.py` para transpor sem errar a conta.
+
+A IA não grava nada no GitHub sozinha. Para guardar uma cifra, use a página acima ou copie a resposta.
+
+## Ferramenta de transposição
+
+Só precisa de Python 3, sem instalar nada:
+
+```
+python3 ferramentas/transpor.py -3 cifra.txt                 # desce 3 semitons (acordes e tablaturas)
+python3 ferramentas/transpor.py --de G --para E cifra.txt    # do tom G para E
+python3 ferramentas/transpor.py --de C --instrumento sax-alto cifra.txt
+python3 ferramentas/transpor.py acordes "G C D Em" -3        # E A B C#m
+python3 ferramentas/transpor.py capo --tom B --desenho A     # capotraste na casa 2
+```
+
+A página usa a mesma lógica (`docs/transpor.js`), e os testes conferem que as duas dão o mesmo resultado.
 
 ## O que tem aqui
 
 ```
 agente-musical/
-├── SKILL.md                      a skill, autossuficiente (cole só ela se quiser)
+├── SKILL.md                      a skill, autossuficiente
+├── SKILL-curto.md                versão curta para modelos pequenos, GPTs e Gems
+├── CHANGELOG.md                  o que mudou em cada versão
 ├── referencias/
 │   ├── perguntas-por-funcao.md   entrevista completa por instrumento
 │   ├── tom-e-transposicao.md     tabela de semitons, capotraste, sopros, tipos de voz
 │   ├── fontes.md                 sites de cifras e letras e o que cada um permite
-│   ├── modelos-de-saida.md       formato de cada serviço e bloco de créditos
+│   ├── modelos-de-saida.md       formato de cada serviço, grades e bloco de créditos
 │   └── redes-sociais.md          o que analisar nas redes
+├── ferramentas/
+│   └── transpor.py               transpõe cifras, tablaturas e sopros; calcula o capotraste
+├── docs/                         a página para imprimir (GitHub Pages)
+├── integracoes/                  passo a passo para Claude, ChatGPT e Gemini
 ├── exemplos/
 │   └── conversa-exemplo.md       sessão completa com uma música em domínio público
 └── testes/
     ├── roteiros.md               personas e lista do que conferir
     ├── conferir_transposicao.py  confere se todos os acordes andaram o mesmo intervalo
-    └── test_conferir_transposicao.py
+    └── test_*.py                 testes (rodam no GitHub a cada envio)
 ```
 
-### Conferir uma transposição
-
-```
-python3 testes/conferir_transposicao.py "G C D Em" "E A B C#m"
-OK: todos os acordes andaram igual; subiu 9 semitons (ou desceu 3).
-```
-
-Só usa Python 3, sem instalar nada. Testes: `python3 -m unittest discover -s testes`.
+Testes: `python3 -m unittest discover -s testes`.
 
 ## Escolhas desta versão
 
@@ -81,7 +124,7 @@ Decisões provisórias, abertas para discussão em issues:
 - **Licença:** MIT.
 - **Notação da voz:** letra com número de oitava e o nome em português na primeira vez, como "Lá3 (A3)". Dó central = C4.
 - **Idioma:** instruções em português; o agente responde no idioma do usuário. Traduções da skill são bem-vindas.
-- **Partitura:** só cifra, tablatura simples e descrição em texto. Sem arquivos de notação por enquanto.
+- **Partitura:** cifra, tablatura e grade de bateria em texto. Sem arquivos de notação por enquanto.
 - **Músicas em alta:** rankings públicos que abram sem login, sempre com fonte e data.
 - **Público:** todos (bar, igreja, eventos, casamentos). A entrevista pergunta onde a banda toca.
 

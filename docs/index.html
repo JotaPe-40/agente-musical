@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente Musical · Cifra para imprimir</title>
+<meta name="description" content="Cole a resposta do Agente Musical ou uma cifra, mude o tom e imprima ou salve em PDF. Tudo acontece no seu navegador.">
+<style>
+  :root {
+    --fundo: #fbfaf7; --papel: #ffffff; --texto: #1d1b18; --suave: #5f5a52;
+    --linha: #ddd8cf; --acorde: #b84f00; --rotulo: #1f4f7a; --botao: #1f4f7a; --botao-texto: #ffffff;
+    --foco: #e0a100;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #15140f; --papel: #1e1c17; --texto: #f1ede4; --suave: #b9b2a5;
+      --linha: #3a372f; --acorde: #ff8f2e; --rotulo: #8cc3f0; --botao: #8cc3f0; --botao-texto: #10202e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .topo, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+  .topo { padding-top: 1.5rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .ajuda { color: var(--suave); margin: 0 0 1rem; max-width: 60ch; }
+  label { font-weight: 600; }
+  textarea { width: 100%; min-height: 11rem; padding: .75rem; border: 1px solid var(--linha);
+             border-radius: 8px; background: var(--papel); color: var(--texto);
+             font: 14px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; resize: vertical; }
+  .controles { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin: 1rem 0; }
+  .grupo { display: flex; align-items: center; gap: .5rem; }
+  select, button { font: inherit; padding: .45rem .7rem; border-radius: 8px; border: 1px solid var(--linha);
+                   background: var(--papel); color: var(--texto); min-height: 44px; }
+  button { cursor: pointer; }
+  button.principal { background: var(--botao); color: var(--botao-texto); border-color: var(--botao); font-weight: 600; }
+  .semitons { min-width: 9ch; text-align: center; font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .folha { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; }
+  .folha h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+  .vazio { color: var(--suave); font-style: italic; }
+  pre#saida { margin: 0; white-space: pre-wrap; font: var(--tamanho, 15px)/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  pre#saida.duas { columns: 2; column-gap: 2rem; column-rule: 1px solid var(--linha); }
+  .acorde { color: var(--acorde); font-weight: 700; }
+  .rotulo { color: var(--rotulo); font-weight: 700; }
+  .corda { color: var(--suave); }
+  footer { color: var(--suave); font-size: .9rem; padding-bottom: 2rem; }
+  footer a { color: inherit; }
+  .aviso { font-size: .9rem; color: var(--suave); }
+  @media print {
+    @page { margin: 14mm; }
+    body { background: #fff; color: #000; }
+    .topo, .controles, .acoes, footer, .entrada { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .folha { border: 0; padding: 0; margin: 0; background: #fff; }
+    .acorde { color: #000; }
+    .rotulo { color: #000; }
+    pre#saida.duas { column-rule-color: #999; }
+  }
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Agente Musical · cifra para imprimir</h1>
+  <p class="ajuda">Cole a resposta do agente ou uma cifra. A página arruma o texto como no Cifra Club (acordes em cima da letra e tablatura em grade de cordas), muda o tom e deixa pronto para imprimir ou salvar em PDF. Nada é enviado: tudo acontece no seu navegador.</p>
+</header>
+<main>
+  <div class="entrada">
+    <label for="entrada">Resposta do agente ou cifra</label>
+    <textarea id="entrada" spellcheck="false" placeholder="Cole aqui. Exemplo:
+[Verso 1]
+G              C        G
+Amazing grace, how sweet the sound"></textarea>
+  </div>
+
+  <div class="controles" role="group" aria-label="Ajustes">
+    <div class="grupo">
+      <span id="rotulo-tom">Tom</span>
+      <button type="button" id="descer" aria-label="Descer meio tom">−</button>
+      <output id="semitons" class="semitons" aria-live="polite" aria-labelledby="rotulo-tom">original</output>
+      <button type="button" id="subir" aria-label="Subir meio tom">+</button>
+    </div>
+    <div class="grupo">
+      <label for="grafia">Grafia</label>
+      <select id="grafia">
+        <option value="auto">Automática</option>
+        <option value="sustenidos">Sustenidos (C#)</option>
+        <option value="bemois">Bemóis (Db)</option>
+      </select>
+    </div>
+    <div class="grupo">
+      <label for="tamanho">Letra</label>
+      <select id="tamanho">
+        <option value="13px">Pequena</option>
+        <option value="15px" selected>Média</option>
+        <option value="18px">Grande</option>
+        <option value="22px">Muito grande</option>
+      </select>
+    </div>
+    <div class="grupo">
+      <label for="colunas">Colunas</label>
+      <select id="colunas">
+        <option value="1">Uma</option>
+        <option value="2">Duas</option>
+      </select>
+    </div>
+    <div class="grupo">
+      <input type="checkbox" id="tabs" checked>
+      <label for="tabs">Mudar também as tablaturas</label>
+    </div>
+    <div class="grupo">
+      <input type="checkbox" id="so-blocos" checked>
+      <label for="so-blocos">Só os blocos de cifra</label>
+    </div>
+  </div>
+
+  <div class="acoes">
+    <button type="button" class="principal" id="imprimir">Imprimir ou salvar PDF</button>
+    <button type="button" id="baixar">Baixar .txt</button>
+    <button type="button" id="copiar">Copiar</button>
+    <button type="button" id="limpar">Limpar</button>
+  </div>
+
+  <section class="folha" aria-labelledby="titulo-folha">
+    <h2 id="titulo-folha">Prévia</h2>
+    <pre id="saida"><span class="vazio">A cifra aparece aqui.</span></pre>
+  </section>
+</main>
+<footer>
+  <p class="aviso">Para salvar em PDF, clique em "Imprimir ou salvar PDF" e escolha "Salvar como PDF" no destino. Os direitos das músicas pertencem aos autores e editoras; use para estudo e ensaio e mantenha os créditos.</p>
+  <p><a href="https://github.com/JotaPe-40/agente-musical">Agente Musical no GitHub</a> · licença MIT</p>
+</footer>
+<script src="transpor.js"></script>
+<script>
+(function () {
+  "use strict";
+  var T = window.Transpor;
+  var entrada = document.getElementById("entrada");
+  var saida = document.getElementById("saida");
+  var semitonsEl = document.getElementById("semitons");
+  var grafia = document.getElementById("grafia");
+  var tamanho = document.getElementById("tamanho");
+  var colunas = document.getElementById("colunas");
+  var soBlocos = document.getElementById("so-blocos");
+  var tabs = document.getElementById("tabs");
+  var semitons = 0;
+  var textoAtual = "";
+
+  function extrairBlocos(texto) {
+    var linhas = texto.split("\n"), dentro = false, blocos = [], atual = [], achou = false;
+    linhas.forEach(function (l) {
+      if (/^\s*```/.test(l)) {
+        achou = true;
+        if (dentro) { blocos.push(atual.join("\n")); atual = []; }
+        dentro = !dentro;
+      } else if (dentro) {
+        atual.push(l);
+      }
+    });
+    if (dentro && atual.length) blocos.push(atual.join("\n"));
+    return achou ? blocos.join("\n\n") : texto;
+  }
+
+  function limparMarkdown(texto) {
+    return texto.split("\n")
+      .filter(function (l) { return !/^\s*```/.test(l); })
+      .map(function (l) { return l.replace(/^#{1,6}\s+/, "").replace(/\*\*(.+?)\*\*/g, "$1"); })
+      .join("\n");
+  }
+
+  function textoBase() {
+    var t = entrada.value.replace(/\r\n?/g, "\n");
+    return soBlocos.checked ? extrairBlocos(t) : limparMarkdown(t);
+  }
+
+  function nomeSemitons() {
+    if (semitons === 0) return "original";
+    var meio = Math.abs(semitons) === 1 ? " semitom" : " semitons";
+    return (semitons > 0 ? "+" : "−") + Math.abs(semitons) + meio;
+  }
+
+  function desenharLinha(linha, pai) {
+    var grade = /^(\s*[A-Za-z#]{1,3}\s?\|)(.*)$/.exec(linha);
+    if (grade && (grade[2].match(/-/g) || []).length >= 3) {
+      var nome = document.createElement("span");
+      nome.className = "corda";
+      nome.textContent = grade[1];
+      pai.appendChild(nome);
+      pai.appendChild(document.createTextNode(grade[2]));
+      return;
+    }
+    var partes = T.partesDaLinha(linha);
+    var tokens = partes.map(function (p) { return p.texto; });
+    if (T.linhaDeAcordes(tokens)) {
+      var pos = 0;
+      partes.forEach(function (p) {
+        if (p.inicio > pos) pai.appendChild(document.createTextNode(linha.slice(pos, p.inicio)));
+        var s = document.createElement("span");
+        s.className = T.eAcorde(p.texto) ? "acorde" : "rotulo";
+        s.textContent = p.texto;
+        pai.appendChild(s);
+        pos = p.inicio + p.texto.length;
+      });
+      return;
+    }
+    if (/^\s*\[[^\]]+\]\s*(\(.*\))?\s*$/.test(linha) || /^\s*(Música|Tom da banda|Estrutura|Parte|--- Créditos ---)/.test(linha)) {
+      var r = document.createElement("span");
+      r.className = "rotulo";
+      r.textContent = linha;
+      pai.appendChild(r);
+      return;
+    }
+    var re = /\[([^\]\s]+)\]/g, m, pos2 = 0;
+    while ((m = re.exec(linha)) !== null) {
+      if (!T.eAcorde(m[1])) continue;
+      pai.appendChild(document.createTextNode(linha.slice(pos2, m.index)));
+      var a = document.createElement("span");
+      a.className = "acorde";
+      a.textContent = m[0];
+      pai.appendChild(a);
+      pos2 = m.index + m[0].length;
+    }
+    pai.appendChild(document.createTextNode(linha.slice(pos2)));
+  }
+
+  function atualizar() {
+    semitonsEl.textContent = nomeSemitons();
+    var base = textoBase();
+    textoAtual = base.trim() ? T.transporTexto(base, semitons, grafia.value, null, tabs.checked) : "";
+    saida.textContent = "";
+    saida.style.setProperty("--tamanho", tamanho.value);
+    saida.className = colunas.value === "2" ? "duas" : "";
+    if (!textoAtual) {
+      var v = document.createElement("span");
+      v.className = "vazio";
+      v.textContent = "A cifra aparece aqui.";
+      saida.appendChild(v);
+      return;
+    }
+    textoAtual.split("\n").forEach(function (linha, i) {
+      if (i) saida.appendChild(document.createTextNode("\n"));
+      desenharLinha(linha, saida);
+    });
+  }
+
+  document.getElementById("subir").addEventListener("click", function () { semitons = semitons >= 11 ? 0 : semitons + 1; atualizar(); });
+  document.getElementById("descer").addEventListener("click", function () { semitons = semitons <= -11 ? 0 : semitons - 1; atualizar(); });
+  [entrada, grafia, tamanho, colunas, soBlocos, tabs].forEach(function (el) {
+    el.addEventListener(el === entrada ? "input" : "change", atualizar);
+  });
+  document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+  document.getElementById("baixar").addEventListener("click", function () {
+    if (!textoAtual) return;
+    var blob = new Blob([textoAtual + "\n"], { type: "text/plain;charset=utf-8" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "cifra.txt";
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 0);
+  });
+  document.getElementById("copiar").addEventListener("click", function (e) {
+    if (!textoAtual || !navigator.clipboard) return;
+    var botao = e.currentTarget;
+    navigator.clipboard.writeText(textoAtual).then(function () {
+      botao.textContent = "Copiado";
+      setTimeout(function () { botao.textContent = "Copiar"; }, 1500);
+    });
+  });
+  document.getElementById("limpar").addEventListener("click", function () {
+    entrada.value = ""; semitons = 0; atualizar(); entrada.focus();
+  });
+  atualizar();
+})();
+</script>
+</body>
+</html>

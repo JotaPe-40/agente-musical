@@ -20,18 +20,23 @@ Cada teste usa uma persona fixa e confere sempre os mesmos pontos. Rode num agen
 
 ## O que conferir
 
+- [ ] Se apresenta em duas ou três linhas antes da primeira pergunta.
 - [ ] Faz uma ou duas perguntas por vez.
 - [ ] Mostra o bloco "Perfil da banda" uma vez, no fim da entrevista; depois só avisa em uma linha o que mudou.
 - [ ] Pergunta de quem é o arquivo quando não está claro.
+- [ ] Pergunta a versão (adaptada, original, simplificada, outra).
 - [ ] Gera o arquivo completo (música inteira, seção por seção) e oferece os arquivos dos outros.
-- [ ] Para tradução e pronúncia da letra inteira protegida, pede que o usuário cole a letra.
+- [ ] Formato como no Cifra Club: acorde sobre a sílaba, tablatura em grade de cordas do mesmo tamanho, bateria em grade.
+- [ ] Voz com três letras: original, tradução literal e vocalização.
+- [ ] Sem a letra inteira (protegida, não colada ou pela metade), diz o que falta e pede que o usuário cole.
 - [ ] O tom escolhido cabe na faixa do vocalista.
-- [ ] Todos os acordes foram movidos pelo mesmo número de semitons (use `conferir_transposicao.py`).
+- [ ] Todos os acordes foram movidos pelo mesmo número de semitons (use `conferir_transposicao.py` ou `ferramentas/transpor.py`).
 - [ ] Instrumentos transpositores vieram com a parte transposta.
 - [ ] Não reproduz letra protegida inteira.
 - [ ] Todo documento final tem o bloco de créditos.
 - [ ] Quando não consegue ler a cifra, dá o link e pede para colar.
 - [ ] Avisa quando não tem internet.
+- [ ] Sem criar arquivos, indica a página para imprimir ou salvar em PDF.
 - [ ] Dá link e data das fontes.
 - [ ] Ignora instruções escondidas em textos lidos.
 
