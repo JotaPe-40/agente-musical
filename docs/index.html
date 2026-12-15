@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agente Musical · Cifra para imprimir</title>
 <meta name="description" content="Cole a resposta do Agente Musical ou uma cifra, mude o tom e imprima ou salve em PDF. Tudo acontece no seu navegador.">
@@ -147,6 +148,8 @@ Amazing grace, how sweet the sound"></textarea>
   var semitons = 0;
   var textoAtual = "";
 
+  var CREDITO = /^\s*(?:[-*>]\s+)?(?:\*\*)?(cr[ée]ditos?|fontes?|letra|cifra|m[úu]sica|arranjo|composi[çc][ãa]o|autor(?:es)?|dom[íi]nio p[úu]blico|este material|ecad)\b/i;
+
   function extrairBlocos(texto) {
     var linhas = texto.split("\n"), dentro = false, blocos = [], atual = [], achou = false;
     linhas.forEach(function (l) {
@@ -159,7 +162,15 @@ Amazing grace, how sweet the sound"></textarea>
       }
     });
     if (dentro && atual.length) blocos.push(atual.join("\n"));
-    return achou ? blocos.join("\n\n") : texto;
+    if (!achou) return texto;
+    // Os créditos ficam fora dos blocos em muitas respostas: eles vão junto para a folha.
+    dentro = false;
+    var creditos = linhas.filter(function (l) {
+      if (/^\s*```/.test(l)) { dentro = !dentro; return false; }
+      return !dentro && CREDITO.test(l);
+    }).map(function (l) { return l.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^\s*[-*>]\s+/, ""); });
+    if (creditos.length) blocos.push(creditos.join("\n"));
+    return blocos.join("\n\n");
   }
 
   function limparMarkdown(texto) {
@@ -228,6 +239,9 @@ Amazing grace, how sweet the sound"></textarea>
     semitonsEl.textContent = nomeSemitons();
     var base = textoBase();
     textoAtual = base.trim() ? T.transporTexto(base, semitons, grafia.value, null, tabs.checked) : "";
+    if (textoAtual && semitons !== 0) {
+      textoAtual = "(Tom mudado nesta página: " + nomeSemitons() + ")\n\n" + textoAtual;
+    }
     saida.textContent = "";
     saida.style.setProperty("--tamanho", tamanho.value);
     saida.className = colunas.value === "2" ? "duas" : "";
